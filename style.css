@@ -1,0 +1,19 @@
+:root{--bg:#0d0a24;--p:#1a1540;--ink:#f3efff;--a:#ff3d9a;--b:#35e0ff}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+h1,h2{font-family:'Arial Black',Impact,sans-serif}h2{margin-bottom:14px}
+.hero{height:370px;background:linear-gradient(135deg,#1a1540,#0d0a24 60%,#5b1650) center/cover;display:flex;align-items:flex-end;padding:30px 40px}
+.box{background:var(--p);border-left:8px solid var(--a);border-radius:6px;padding:18px 26px}
+.wrap{display:grid;grid-template-columns:200px 1fr;gap:16px 28px;padding:16px 40px}
+.top{grid-column:2;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+nav,#news{background:var(--p);border-radius:6px}nav{display:flex;flex-wrap:wrap;gap:14px;padding:0 16px;border-bottom:3px solid var(--a)}
+nav a{padding:12px 4px;font-weight:700;font-size:14px}nav a.on{color:var(--a)}
+#news{margin-left:auto;width:260px;padding:12px;font-size:13px}#news p{margin-top:6px}
+button,input,select,textarea{font:inherit;background:var(--p);color:var(--ink);border:1px solid var(--b);border-radius:4px;padding:8px 12px}button{cursor:pointer}button.on,.go{background:var(--a);border-color:var(--a);color:#fff}
+aside button{display:block;width:100%;text-align:left;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:14px}
+.card{background:var(--p);border-radius:6px;overflow:hidden}.card img,.ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#2b2460}.card b,.card small{display:block;padding:8px 10px}
+.frame{aspect-ratio:16/9;background:#000;margin:12px 0}.frame>*{width:100%;height:100%;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#age{position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-content:center;gap:14px;text-align:center}
+.form{max-width:700px;margin:auto;padding:20px;display:grid;gap:8px}.v{border:1px solid #443a80;padding:8px;display:grid;gap:6px}
+@media(max-width:800px){.wrap{display:block;padding:12px}.top{margin-bottom:14px}#news{width:100%}}

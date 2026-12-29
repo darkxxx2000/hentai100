@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title><link rel="stylesheet" href="style.css"></head><body><div class="form">
+<h2>Panel de admin</h2>
+<input id="owner" placeholder="Usuario de GitHub"><input id="repo" placeholder="Repositorio"><input id="token" type="password" placeholder="Token (Contents: Read and write)"><button class="go" id="con">Conectar</button><p id="msg" role="status"></p>
+<div id="panel" hidden class="form">
+<h3>Sitio</h3><input id="sname" placeholder="Nombre del sitio"><input id="ten" placeholder="Frase (EN)"><input id="tes" placeholder="Frase (ES)"><label>Imagen de portada <input type="file" id="hero" accept="image/*"></label><button id="saveSite">Guardar sitio</button>
+<h3>Noticia</h3><input id="nen" placeholder="News (EN)"><input id="nes" placeholder="Noticia (ES)"><button id="addNews">Publicar noticia</button><div id="nlist"></div>
+<h3>Título</h3><select id="pick"></select><input id="title_en" placeholder="Title (EN)"><input id="title_es" placeholder="Título (ES)"><select id="section"></select><select id="cat"></select><textarea id="desc_en" placeholder="Description (EN)"></textarea><textarea id="desc_es" placeholder="Descripción (ES)"></textarea><label>Póster <input type="file" id="cover" accept="image/*"></label>
+<div id="vids"></div><button id="addV">+ Agregar video</button><button class="go" id="save">Guardar título</button><button id="del">Borrar título</button></div></div>
+<script src="common.js"></script><script src="admin.js"></script></body></html>
