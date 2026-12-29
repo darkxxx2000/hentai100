@@ -1,3 +1,12 @@
-{"site":{"name":"YOUR ANIME SITE","tag_en":"Animation for adults","tag_es":"Animación para adultos","hero":""},
-"news":[{"text_en":"Welcome! New titles coming soon.","text_es":"¡Bienvenidos! Pronto habrá nuevos títulos."}],
-"items":[]}
+{"site":{"name":"YOUR ANIME SITE","tag_en":"Animation for adults","hero":"","instagram":"","facebook":"","twitter":""},
+"sections":[{"id":"series","name":"Series"},{"id":"movies","name":"Movies"},{"id":"shorts","name":"Shorts"},{"id":"specials","name":"Specials"},{"id":"soon","name":"Coming Soon"}],
+"genres":[{"id":"isekai","name":"Isekai","color":"#ffc83d"},{"id":"tentacle","name":"Tentacle","color":"#39e75f"},{"id":"milfs","name":"MILFs","color":"#b45cff"},{"id":"orcs","name":"Orcs","color":"#2f7bff"},{"id":"various","name":"Various","color":"#a7adba"}],
+"news":[{"text_en":"Welcome! New titles coming soon."}],
+"gallery":[],
+"items":[
+{"id":"t1","title_en":"Test Isekai","section":"series","cat":"isekai","featured":true,"added":5,"videos":[]},
+{"id":"t2","title_en":"Test Tentacle","section":"series","cat":"tentacle","featured":true,"added":4,"videos":[]},
+{"id":"t3","title_en":"Test MILFs","section":"movies","cat":"milfs","featured":true,"added":3,"videos":[]},
+{"id":"t4","title_en":"Test Orcs","section":"shorts","cat":"orcs","featured":true,"added":2,"videos":[]},
+{"id":"t5","title_en":"Test Various","section":"specials","cat":"various","featured":true,"added":1,"videos":[]}
+]}

@@ -1,8 +1,9 @@
-PUBLICAR
-1. Creá un repositorio público nuevo en GitHub.
-2. Descomprimí el zip y subí TODO su contenido a la raíz (no la carpeta).
-3. Settings > Pages > Deploy from a branch > main > / (root).
-
-ADMIN
-1. GitHub > Settings > Developer settings > Fine-grained tokens. Elegí SOLO este repositorio, permiso Contents: Read and write.
-2. Abrí tusitio/admin.html y cargá usuario, repositorio y token. No subas nunca el token a un archivo.
+1. Sube todos estos archivos a la raíz de tu repositorio (reemplaza los anteriores).
+   Si ya cargaste títulos, NO reemplaces tu content.json ni tu carpeta images.
+2. Settings > Pages > Deploy from a branch > main / root.
+3. Tu sitio:  https://TUUSUARIO.github.io/TUREPOSITORIO/
+   Tu panel:  https://TUUSUARIO.github.io/TUREPOSITORIO/admin.html
+4. Token: GitHub > Settings > Developer settings > Fine-grained tokens,
+   solo este repositorio, permiso Contents: Read and write. No lo compartas.
+5. Las portadas de prueba (Test ...) se eliminan desde el panel.
+6. Con dominio propio, el panel queda en https://tudominio.com/admin.html

@@ -1,7 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anime Site</title><link rel="stylesheet" href="style.css"></head><body>
-<div id="age" hidden><h2 id="ageT"></h2><div><button class="go" id="yes"></button> <button onclick="location.href='https://www.google.com'" id="no"></button></div></div>
-<header class="hero"><div class="box"><h1 id="name"></h1><p id="tag"></p></div></header>
-<div class="wrap"><div class="top"><nav id="nav"></nav><div id="news"></div></div>
-<aside><div class="row"><button data-l="en">EN</button><button data-l="es">ES</button></div><div id="cats"></div></aside>
-<main><section id="list"><h2 id="h"></h2><input type="search" id="q"><div class="grid" id="grid"></div></section><section id="watch" hidden></section></main></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anime Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<div id="age" hidden><h2>This site is for adults. Are you 18 or older?</h2><div><button id="yes">Yes, enter</button> <button onclick="location.href='https://www.google.com'">Leave</button></div></div>
+<header class="hero"><h1 id="name"></h1><p id="tag"></p></header>
+<nav id="nav"></nav>
+<div class="wrap"><aside><input type="search" id="q" placeholder="Search..." aria-label="Search"><div class="side" id="cats"></div><div class="side" id="news"></div></aside>
+<main>
+<div id="home"><h2>Recent</h2><div class="grid" id="recent"></div><hr><h2>Featured</h2><div class="grid" id="featured"></div><hr><h2>Shortcut</h2><div class="shots" id="shots"></div></div>
+<section id="list" hidden><h2 id="h"></h2><div class="grid" id="grid"></div></section><section id="watch" hidden></section>
+</main></div>
+<footer><p>Follow us</p><div id="social"></div></footer>
+<dialog id="zoom"><img id="zimg" alt=""><h3 id="ztitle"></h3><div class="row" id="zopts"></div><div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="zclose">Close</button></div></dialog>
 <script src="common.js"></script><script src="app.js"></script></body></html>

@@ -1,5 +1,3 @@
-const SECTIONS={home:['Home','Inicio'],series:['Series','Series'],movies:['Movies','Películas'],shorts:['Shorts','Cortos'],specials:['Specials','Especiales'],gallery:['Gallery','Galería'],community:['Community','Comunidad'],soon:['Coming soon','Próximamente']};
-const CATS={action:['Action','Acción'],horror:['Horror','Terror'],scifi:['Sci-fi','Ciencia ficción'],drama:['Drama','Drama'],fantasy:['Fantasy','Fantasía'],comedy:['Dark comedy','Comedia negra']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* Turns any video link into a player: {type:'iframe'|'video', src} or null */
 function toPlayer(raw){
@@ -22,3 +20,12 @@ function toPlayer(raw){
 }
 /* Only the iframe address is taken from the pasted code; scripts are ignored */
 function fromEmbed(code){const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(code||'');if(!m)return null;let s=m[1].replace(/&amp;/g,'&');if(s.startsWith('//'))s='https:'+s;try{const u=new URL(s);return u.protocol==='https:'&&u.host!==location.host?{type:'iframe',src:u.href}:null}catch{return null}}
+
+const link=u=>/^(https:\/\/|#)/.test(u||'')?esc(u):'';
+const color=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#a7adba';
+/* Fills in anything missing, so an older content.json still works */
+function normalize(d){
+ const base={sections:[['series','Series'],['movies','Movies'],['shorts','Shorts'],['specials','Specials'],['soon','Coming Soon']].map(([id,name])=>({id,name})),
+ genres:[['isekai','Isekai','#ffc83d'],['tentacle','Tentacle','#39e75f'],['milfs','MILFs','#b45cff'],['orcs','Orcs','#2f7bff'],['various','Various','#a7adba']].map(([id,name,color])=>({id,name,color})),news:[],gallery:[],items:[]};
+ for(const k in base)d[k]=d[k]||base[k];return d;
+}
