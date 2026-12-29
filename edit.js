@@ -31,12 +31,10 @@ function relist(old,list,extra){const names=list.map(r=>r[0]);return list.map((r
 
 function editItem(id){
  const x=db.items.find(i=>i.id===id),y=x||{section:db.sections[0]?.id,cat:db.genres[0]?.id,videos:[]};
- form(x?'Editar título':'Nuevo título',[['title_en','Título (en inglés)',y.title_en||''],['section','Sección',y.section,'list',db.sections],['cat','Género',y.cat,'list',db.genres],['desc_en','Descripción (en inglés)',y.desc_en||'','area'],['featured','Mostrar en Featured',y.featured,'check'],['cover','Cambiar portada (vertical)','','file'],
-  ['videos','Videos, uno por línea: Nombre | URL | código embed (opcional)',(y.videos||[]).map(v=>[v.label,v.url,(v.embed||'').replace(/\n/g,' ')].join(' | ')).join('\n'),'area']],
+ form(x?'Editar título':'Nuevo título',[['title_en','Título (en inglés)',y.title_en||''],['section','Sección',y.section,'list',db.sections],['cat','Género',y.cat,'list',db.genres],['desc_en','Descripción (en inglés)',y.desc_en||'','area'],['featured','Mostrar en Featured',y.featured,'check'],['cover','Cambiar portada (vertical)','','file']],
   v=>{if(!v.title_en){alert('Falta el título.');return false}
-   const t=x||{id:'t'+Date.now(),added:Date.now()};if(!x)db.items.push(t);
-   const {cover,videos,...rest}=v;Object.assign(t,rest);if(cover)t.cover=cover;
-   t.videos=videos.split('\n').filter(l=>l.trim()).map(l=>{const [label,url,...e]=l.split('|').map(p=>p.trim());return{label,url:url||'',embed:e.join('|')}})},
+   const t=x||{id:'t'+Date.now(),added:Date.now(),videos:[]};if(!x)db.items.push(t);
+   const {cover,...rest}=v;Object.assign(t,rest);if(cover)t.cover=cover},
   x&&(()=>{db.items=db.items.filter(i=>i!==x);location.hash='s=home'}));
 }
 function editShot(i){
@@ -46,6 +44,15 @@ function editShot(i){
    const t=p||{id:'g'+Date.now()};if(!p)db.gallery.push(t);t.title=v.title;if(v.image)t.image=v.image;
    t.options=rows(v.options).filter(r=>r[1]).map(([label,url])=>({label,url}))},
   p&&(()=>db.gallery.splice(i,1)));
+}
+function editDetail(key){
+ const x=db.items.find(i=>i.id===new URLSearchParams(location.hash.slice(1)).get('id')),[kind,val]=key.split(':');
+ if(kind==='ficha')return form('Ficha',[['title_en','Título',x.title_en],['info','Ficha técnica, un dato por línea',x.info||'Studio: \nYear: \nEpisodes: \nStatus: ','area'],['desc_en','Descripción (en inglés)',x.desc_en||'','area']],v=>{Object.assign(x,v)});
+ if(kind==='pic'){const i=+val,has=x.shots?.[i];return form('Imagen de la galería',[['img','Imagen','','file']],v=>{if(!v.img)return;x.shots=x.shots||[];if(has)x.shots[i]=v.img;else x.shots.push(v.img)},has&&(()=>x.shots.splice(i,1)))}
+ const list=episodes(x),ep=kind==='ep'?list.find(e=>e.id===val):null;
+ form(ep?'Editar episodio':'Nuevo episodio',[['name','Nombre del episodio',ep?.name||''],['lang','Hilera',ep?.lang||val,'list',[{id:'en',name:'Sub English'},{id:'es',name:'Sub Español'}]],['url','URL del video',ep?.url||''],['embed','Código embed (opcional)',ep?.embed||'','area'],['thumb','Imagen del episodio','','file']],
+  v=>{if(!v.name){alert('Falta el nombre.');return false}const {thumb,...r}=v,t=ep||{id:'e'+Date.now()};if(!ep)list.push(t);Object.assign(t,r);if(thumb)t.thumb=thumb;x.episodes=list},
+  ep&&(()=>{x.episodes=list.filter(e=>e!==ep)}));
 }
 const tools={
  'Nuevo título':()=>editItem(),
@@ -69,7 +76,7 @@ async function save(){
  try{
   let n=0;const up=async(o,k)=>{if(o[k]?.startsWith('data:')){const path=`images/${Date.now()}-${n++}.jpg`;await api(path,{message:'image',content:o[k].split(',')[1]});o[k]=path}};
   const copy=structuredClone(db);
-  await up(copy.site,'hero');for(const x of copy.items)await up(x,'cover');for(const p of copy.gallery)await up(p,'image');
+  await up(copy.site,'hero');for(const x of copy.items){await up(x,'cover');for(const e of x.episodes||[])await up(e,'thumb');for(let i=0;i<(x.shots||[]).length;i++)await up(x.shots,i)}for(const p of copy.gallery)await up(p,'image');
   const r=await api('content.json',{message:'admin edit',sha,content:b64(JSON.stringify(copy,null,1))});
   sha=r.content.sha;dirty=false;db=copy;draw();
   alert('Guardado. La web pública se actualiza en 1 o 2 minutos.');
@@ -92,12 +99,12 @@ function decorate(){
  bar.innerHTML='';document.body.classList.toggle('editing',on);
  if(on){
   Object.entries(tools).forEach(([t,fn])=>button(t,fn,t==='Guardar cambios'));
-  const id=new URLSearchParams(location.hash.slice(1)).get('id');if(id)button('Editar este título',()=>editItem(id));
-  document.querySelectorAll('.card,[data-shot]').forEach(el=>el.insertAdjacentHTML('beforeend','<i class="pen">Editar</i>'));
+  document.querySelectorAll('.card,.shots [data-shot]').forEach(el=>el.insertAdjacentHTML('beforeend','<i class="pen">Editar</i>'));
  }
  button(on?'Salir de Admin edit':'Admin edit',toggle,true);
 }
 document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-edit]');if(d&&on){e.preventDefault();e.stopPropagation();return editDetail(d.dataset.edit)}
  if(!e.target.classList.contains('pen'))return;e.preventDefault();e.stopPropagation();
  const el=e.target.parentElement;
  if(el.dataset.shot)editShot(+el.dataset.shot);else editItem(new URLSearchParams(el.getAttribute('href').slice(1)).get('id'));
