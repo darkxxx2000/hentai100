@@ -69,16 +69,25 @@
    "text_en": "Welcome! New titles coming soon."
   }
  ],
- "gallery": [],
+ "gallery": [
+  {
+   "id": "g1798583325259",
+   "title": "Taimanin Asagi",
+   "image": "images/1798583546723-1.jpg",
+   "options": []
+  }
+ ],
  "items": [
   {
    "id": "t1",
-   "title_en": "Test Isekai",
+   "title_en": "Taimanin Asasi",
    "section": "series",
-   "cat": "isekai",
+   "cat": "tentacle",
    "featured": true,
    "added": 5,
-   "videos": []
+   "videos": [],
+   "desc_en": "",
+   "cover": "images/1798583544678-0.jpg"
   },
   {
    "id": "t2",
