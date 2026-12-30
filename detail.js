@@ -23,7 +23,7 @@ watch=it=>{
 };
 const current=()=>db.items.find(x=>x.id===new URLSearchParams(location.hash.slice(1)).get('id'));
 function open(e){
- const src=toPlayer(e.url)||fromEmbed(e.embed);document.querySelector('#pname').textContent=e.name;S.innerHTML='';
+ const src=fromEmbed(e.embed)||toPlayer(e.url);document.querySelector('#pname').textContent=e.name;S.innerHTML='';
  if(!src)S.textContent='No video yet.';else{const v=document.createElement(src.type);
   if(src.type==='iframe'){v.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');v.allow='fullscreen; encrypted-media; picture-in-picture';v.allowFullscreen=true}else{v.controls=true}
   if(src.src.includes('.m3u8')&&!v.canPlayType('application/vnd.apple.mpegurl')){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';s.onload=()=>{const h=new Hls();h.loadSource(src.src);h.attachMedia(v)};document.body.append(s)}else v.src=src.src;
