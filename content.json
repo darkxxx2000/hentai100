@@ -87,7 +87,17 @@
    "added": 5,
    "videos": [],
    "desc_en": "",
-   "cover": "images/1798583544678-0.jpg"
+   "cover": "images/1798583544678-0.jpg",
+   "episodes": [
+    {
+     "id": "e1798592428243",
+     "name": "Episodio 1",
+     "lang": "es",
+     "url": "https://hentaila.com/media/taimanin-asagi/1",
+     "embed": "",
+     "thumb": "images/1798592432504-0.jpg"
+    }
+   ]
   },
   {
    "id": "t2",
